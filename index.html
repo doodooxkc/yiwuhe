@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>易物盒 · 山东大学青岛校区</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#f0f2f0;
+  background-image:radial-gradient(circle at 20% 50%,#e8f5e9 0%,transparent 50%),radial-gradient(circle at 80% 20%,#e3f2fd 0%,transparent 50%);
+  min-height:100vh;font-family:'Noto Sans SC',sans-serif;
+  display:flex;flex-direction:column;align-items:center;padding:32px 16px 48px;
+}
+.page-title{font-size:13px;font-weight:700;letter-spacing:4px;color:#999;text-transform:uppercase;margin-bottom:8px;}
+.page-sub{font-size:22px;font-weight:900;color:#1a1a1a;margin-bottom:6px;letter-spacing:-0.5px;}
+.page-tag{font-size:12px;color:#aaa;margin-bottom:32px;text-align:center;}
+.phone-wrap{position:relative;width:375px;filter:drop-shadow(0 32px 64px rgba(0,0,0,.22)) drop-shadow(0 8px 16px rgba(0,0,0,.12));}
+.phone-shell{width:375px;background:#111;border-radius:48px;padding:14px;position:relative;}
+.phone-shell::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:48px;border:1px solid rgba(255,255,255,.12);pointer-events:none;}
+.phone-shell::after{content:'';position:absolute;right:-3px;top:120px;width:3px;height:60px;background:#222;border-radius:0 2px 2px 0;}
+.btn-left{position:absolute;left:-3px;top:100px;width:3px;height:40px;background:#222;border-radius:2px 0 0 2px;}
+.btn-left2{position:absolute;left:-3px;top:155px;width:3px;height:40px;background:#222;border-radius:2px 0 0 2px;}
+.phone-inner{width:347px;height:750px;background:#fff;border-radius:36px;overflow:hidden;position:relative;}
+.status-bar{height:44px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;position:relative;z-index:10;}
+.status-time{font-size:15px;font-weight:700;color:#000;letter-spacing:-0.3px;}
+.status-icons{display:flex;align-items:center;gap:5px;}
+.status-icons span{font-size:13px;color:#000;}
+.dynamic-island{width:120px;height:34px;background:#000;border-radius:20px;position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:20;}
+.screen{display:none;height:706px;overflow:hidden;flex-direction:column;}
+.screen.active{display:flex;}
+.nav-bar{padding:0 16px;height:44px;display:flex;align-items:center;justify-content:space-between;background:#fff;flex-shrink:0;}
+.nav-title{font-size:17px;font-weight:700;color:#000;}
+.nav-icon{font-size:20px;cursor:pointer;background:none;border:none;font-family:inherit;padding:4px;line-height:1;}
+.nav-action{font-size:13px;color:#1AAD19;font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit;padding:4px;}
+.nav-action-fav{color:#f03c3c;}
+.nav-right-placeholder{width:28px;}
+.tab-bar{height:68px;background:#fff;border-top:1px solid #f0f0f0;display:flex;align-items:flex-start;padding-top:8px;flex-shrink:0;margin-top:auto;}
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;background:none;border:none;font-family:inherit;padding:4px 0;}
+.tab-item .ti{font-size:23px;line-height:1;}
+.tab-item .tl{font-size:10px;color:#999;}
+.tab-item.active .tl{color:#1AAD19;font-weight:700;}
+.tab-fab{width:50px;height:50px;border-radius:25px;background:linear-gradient(135deg,#1AAD19,#0a7a09);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 4px 12px rgba(26,173,25,.4);margin-top:-10px;cursor:pointer;border:none;font-family:inherit;}
+
+/* ── 登录 ── */
+.login-scroll{flex:1;overflow-y:auto;background:linear-gradient(180deg,#1AAD19 0%,#0d8f0d 100%);display:flex;flex-direction:column;justify-content:center;padding:0 32px;position:relative;}
+.login-scroll::before{content:'';position:absolute;top:-80px;right:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06);}
+.login-scroll::after{content:'';position:absolute;bottom:-60px;left:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.04);}
+.login-logo{text-align:center;margin-bottom:40px;position:relative;z-index:1;}
+.login-logo .ll-icon{font-size:56px;margin-bottom:12px;}
+.login-logo .ll-title{font-size:32px;font-weight:900;color:#fff;letter-spacing:2px;}
+.login-logo .ll-sub{font-size:13px;color:rgba(255,255,255,.75);margin-top:6px;letter-spacing:1px;}
+.login-card{background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 8px 40px rgba(0,0,0,.15);position:relative;z-index:1;}
+.login-label{font-size:13px;font-weight:600;color:#333;margin-bottom:6px;display:block;}
+.login-input{width:100%;height:46px;border-radius:12px;background:#f5f5f5;border:none;outline:none;padding:0 16px;font-size:15px;color:#1a1a1a;font-family:inherit;margin-bottom:16px;transition:box-shadow .2s;}
+.login-input:focus{box-shadow:0 0 0 2px rgba(26,173,25,.3);background:#fff;}
+.login-input::placeholder{color:#bbb;}
+.login-btn{width:100%;height:48px;border-radius:24px;background:linear-gradient(90deg,#1AAD19,#0d8f0d);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(26,173,25,.35);margin-top:4px;transition:transform .15s;}
+.login-btn:active{transform:scale(.98);}
+.login-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:#ccc;font-size:12px;}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:#f0f0f0;}
+.login-guest{width:100%;height:42px;border-radius:21px;background:none;color:#999;font-size:14px;font-weight:500;border:1.5px solid #e0e0e0;cursor:pointer;font-family:inherit;transition:all .2s;}
+.login-guest:active{border-color:#1AAD19;color:#1AAD19;}
+.login-error{font-size:12px;color:#f03c3c;text-align:center;margin-top:10px;display:none;}
+.login-hint{font-size:11px;color:#999;text-align:center;margin-top:14px;line-height:1.6;position:relative;z-index:1;}
+
+/* ── 首页 ── */
+.home-scroll{flex:1;overflow-y:auto;background:#f5f5f5;}
+.home-scroll::-webkit-scrollbar{display:none;}
+.search-bar-wrap{background:#fff;padding:10px 16px 12px;}
+.search-bar{background:#f5f5f5;border-radius:20px;height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;}
+.search-bar input{flex:1;border:none;background:none;outline:none;font-size:13px;color:#1a1a1a;font-family:inherit;}
+.search-bar input::placeholder{color:#bbb;}
+.search-bar .search-icon{font-size:13px;color:#bbb;flex-shrink:0;}
+.search-bar .search-go{font-size:12px;color:#1AAD19;font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit;padding:2px 4px;flex-shrink:0;}
+.banner{margin:10px 16px;border-radius:14px;background:linear-gradient(135deg,#1AAD19,#0d8f0d);height:120px;padding:20px;overflow:hidden;position:relative;cursor:pointer;}
+.banner-text{color:#fff;}
+.banner-title{font-size:18px;font-weight:900;margin-bottom:4px;}
+.banner-sub{font-size:12px;opacity:.85;}
+.banner-badge{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:6px 14px;border-radius:20px;color:#fff;font-size:12px;font-weight:700;}
+.banner-circle{position:absolute;right:-20px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08);}
+.banner-circle2{position:absolute;right:30px;bottom:-60px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05);}
+.section-row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px;}
+.section-row .sr-title{font-size:15px;font-weight:700;color:#1a1a1a;}
+.section-row .sr-more{font-size:12px;color:#1AAD19;cursor:pointer;background:none;border:none;font-family:inherit;padding:2px 4px;}
+.category-row{display:flex;gap:0;background:#fff;padding:4px 0 12px;overflow-x:auto;}
+.category-row::-webkit-scrollbar{display:none;}
+.cat-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:72px;padding:8px 4px;cursor:pointer;flex-shrink:0;background:none;border:none;font-family:inherit;}
+.cat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s;}
+.cat-item.active .cat-icon{transform:scale(1.1);}
+.cat-label{font-size:11px;color:#555;font-weight:500;}
+.cat-item.active .cat-label{color:#1AAD19;font-weight:700;}
+.goods-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px;}
+.good-card{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.good-card:active{transform:scale(.97);}
+.good-img{width:100%;height:130px;display:flex;align-items:center;justify-content:center;font-size:44px;background:#f9f9f9;position:relative;}
+.good-tag-top{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:5px;font-size:9px;font-weight:600;background:rgba(26,173,25,.15);color:#1AAD19;}
+.good-info{padding:10px 10px 12px;}
+.good-title{font-size:13px;font-weight:500;color:#1a1a1a;line-height:1.4;margin-bottom:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.good-price{font-size:16px;font-weight:900;color:#f03c3c;}
+.good-price span{font-size:12px;font-weight:400;}
+.good-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;}
+.good-tag{font-size:10px;padding:2px 6px;border-radius:4px;background:#f0f9f0;color:#1AAD19;border:1px solid #c8e6c9;}
+.good-dist{font-size:10px;color:#bbb;}
+.good-seller{display:flex;align-items:center;gap:4px;margin-top:6px;}
+.seller-avatar{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;background:#e8f5e9;color:#1AAD19;font-weight:700;}
+.seller-name{font-size:10px;color:#999;}
+.empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;color:#999;}
+.empty-state .empty-icon{font-size:48px;margin-bottom:12px;}
+.empty-state .empty-text{font-size:14px;font-weight:500;color:#555;}
+
+/* ── 商品详情 ── */
+.detail-scroll{flex:1;overflow-y:auto;background:#f5f5f5;}
+.detail-scroll::-webkit-scrollbar{display:none;}
+.detail-imgs{width:100%;height:240px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.detail-img-scroll{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+.detail-img-scroll::-webkit-scrollbar{display:none;}
+.detail-img-scroll img{width:100%;height:100%;object-fit:cover;flex-shrink:0;scroll-snap-align:start;}
+.img-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:5px;}
+.img-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);}
+.img-dot.active{background:#fff;width:16px;border-radius:3px;}
+.detail-card{background:#fff;margin:8px;border-radius:14px;padding:16px;}
+.detail-price{font-size:26px;font-weight:900;color:#f03c3c;margin-bottom:4px;}
+.detail-price-unit{font-size:14px;font-weight:400;}
+.detail-original{font-size:13px;color:#bbb;text-decoration:line-through;margin-left:8px;font-weight:400;}
+.detail-title-text{font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:10px;line-height:1.5;}
+.detail-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.d-tag{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500;}
+.d-tag-green{background:#f0f9f0;color:#1AAD19;border:1px solid #c8e6c9;}
+.d-tag-blue{background:#e3f2fd;color:#1976d2;border:1px solid #bbdefb;}
+.d-tag-orange{background:#fff3e0;color:#e65100;border:1px solid #ffe0b2;}
+.detail-info-row{display:flex;justify-content:space-between;font-size:12px;color:#bbb;margin-top:4px;}
+.seller-card{background:#fff;margin:0 8px 8px;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;}
+.seller-ava{width:44px;height:44px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.seller-info{flex:1;}
+.seller-nm{font-size:14px;font-weight:700;color:#1a1a1a;display:flex;align-items:center;gap:6px;}
+.seller-nm .sdu-badge{font-size:9px;background:#e8f5e9;color:#1AAD19;padding:1px 6px;border-radius:4px;font-weight:600;}
+.seller-cr{font-size:12px;color:#1AAD19;margin-top:2px;}
+.seller-btn{padding:7px 14px;background:#f0f9f0;border-radius:20px;font-size:12px;color:#1AAD19;font-weight:600;cursor:pointer;border:1px solid #c8e6c9;font-family:inherit;}
+.desc-card{background:#fff;margin:0 8px 8px;border-radius:14px;padding:14px 16px;}
+.desc-label{font-size:12px;color:#999;margin-bottom:6px;}
+.desc-text{font-size:13px;color:#555;line-height:1.8;}
+.detail-action{height:72px;background:#fff;border-top:1px solid #f0f0f0;display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0;}
+.btn-chat{flex:1;height:44px;border-radius:22px;background:#f5f5f5;color:#333;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:inherit;}
+.btn-buy{flex:2;height:44px;border-radius:22px;background:linear-gradient(90deg,#1AAD19,#0d8f0d);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(26,173,25,.3);}
+
+/* ── 发布 ── */
+.publish-scroll{flex:1;overflow-y:auto;background:#f5f5f5;}
+.publish-scroll::-webkit-scrollbar{display:none;}
+.upload-area{background:#fff;margin:10px;border-radius:14px;padding:16px;}
+.upload-grid{display:flex;gap:8px;flex-wrap:wrap;}
+.upload-box{width:90px;height:90px;border-radius:10px;border:2px dashed #e0e0e0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;background:#fafafa;transition:all .2s;}
+.upload-box:active{border-color:#1AAD19;}
+.upload-box .ub-icon{font-size:24px;color:#ccc;}
+.upload-box .ub-text{font-size:10px;color:#ccc;}
+.upload-box.uploaded{border:none;background:#f0f0f0;overflow:hidden;font-size:40px;position:relative;}
+.upload-box.uploaded img{width:100%;height:100%;object-fit:cover;display:block;}
+.upload-del{position:absolute;top:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.form-card{background:#fff;margin:0 10px 8px;border-radius:14px;overflow:hidden;}
+.form-row{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #f5f5f5;}
+.form-row:last-child{border-bottom:none;}
+.form-label{font-size:14px;color:#333;font-weight:500;width:60px;flex-shrink:0;}
+.form-input{flex:1;font-size:14px;color:#1a1a1a;background:none;border:none;outline:none;font-family:inherit;}
+.form-input::placeholder{color:#ccc;}
+.form-input.price-input{font-size:18px;font-weight:700;color:#f03c3c;}
+.form-arrow{font-size:14px;color:#ccc;flex-shrink:0;}
+.form-value{font-size:14px;color:#1a1a1a;}
+.form-hint{font-size:11px;color:#1AAD19;background:#f0f9f0;padding:2px 8px;border-radius:4px;margin-left:8px;flex-shrink:0;}
+.form-select{font-size:14px;color:#1a1a1a;background:none;border:none;outline:none;font-family:inherit;flex:1;}
+.cond-row{display:flex;gap:6px;flex:1;flex-wrap:wrap;}
+.cond-btn{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500;border:1.5px solid #e0e0e0;background:none;cursor:pointer;font-family:inherit;color:#666;transition:all .15s;}
+.cond-btn.on{background:#1AAD19;color:#fff;border-color:#1AAD19;}
+.ai-price-bar{background:linear-gradient(90deg,#f0f9f0,#e8f5e9);margin:0 10px 8px;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;border:1px solid #c8e6c9;}
+.ai-icon{font-size:20px;}
+.ai-text{flex:1;font-size:12px;color:#555;line-height:1.5;}
+.ai-price-val{font-size:16px;font-weight:900;color:#f03c3c;}
+.publish-btn{margin:8px 10px 16px;height:50px;border-radius:25px;width:calc(100% - 20px);background:linear-gradient(90deg,#1AAD19,#0d8f0d);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(26,173,25,.3);}
+.publish-btn:active{transform:scale(.98);}
+
+/* ── 订单 ── */
+.order-scroll{flex:1;overflow-y:auto;background:#f5f5f5;}
+.order-scroll::-webkit-scrollbar{display:none;}
+.order-status-card{background:linear-gradient(135deg,#1AAD19,#0a7a09);margin:10px;border-radius:16px;padding:20px;color:#fff;}
+.os-label{font-size:12px;opacity:.85;margin-bottom:4px;}
+.os-title{font-size:20px;font-weight:900;margin-bottom:8px;}
+.os-sub{font-size:12px;opacity:.75;line-height:1.6;}
+.progress-bar{display:flex;align-items:center;margin:16px 0 0;gap:0;}
+.prog-step{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.prog-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.prog-dot.done{background:#fff;color:#1AAD19;}
+.prog-dot.current{background:rgba(255,255,255,.3);border:2px solid #fff;color:#fff;}
+.prog-dot.wait{background:rgba(255,255,255,.15);color:rgba(255,255,255,.5);}
+.prog-line{height:2px;flex:1;margin-bottom:20px;}
+.prog-line.done{background:#fff;}
+.prog-line.wait{background:rgba(255,255,255,.2);}
+.prog-label{font-size:9px;opacity:.8;text-align:center;}
+.order-goods-card{background:#fff;margin:0 10px 8px;border-radius:14px;padding:14px 16px;display:flex;gap:12px;}
+.og-img{width:64px;height:64px;border-radius:10px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;}
+.og-info{flex:1;}
+.og-title{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:4px;}
+.og-meta{font-size:11px;color:#999;}
+.og-price{font-size:16px;font-weight:900;color:#f03c3c;margin-top:6px;}
+.escrow-card{background:#fff;margin:0 10px 8px;border-radius:14px;padding:14px 16px;}
+.escrow-title{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:12px;}
+.escrow-flow{display:flex;align-items:center;gap:8px;}
+.ef-node{flex:1;border-radius:10px;padding:10px 8px;text-align:center;}
+.ef-node.buyer{background:#e3f2fd;}
+.ef-node.platform{background:#f0f9f0;}
+.ef-node.seller{background:#fff3e0;}
+.ef-icon{font-size:20px;}
+.ef-label{font-size:10px;color:#555;margin-top:3px;}
+.ef-arrow{font-size:16px;color:#ccc;flex-shrink:0;}
+.escrow-tip{font-size:11px;color:#999;margin-top:10px;padding:8px;background:#f9f9f9;border-radius:8px;line-height:1.6;}
+.confirm-btn{margin:4px 10px 8px;height:48px;border-radius:24px;width:calc(100% - 20px);background:linear-gradient(90deg,#1AAD19,#0d8f0d);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:inherit;}
+.refund-btn{margin:0 10px 16px;height:40px;border-radius:20px;width:calc(100% - 20px);background:#fff;color:#999;font-size:13px;font-weight:500;border:1px solid #e0e0e0;cursor:pointer;font-family:inherit;}
+.order-empty{text-align:center;padding:80px 20px;color:#999;}
+.order-empty .oe-icon{font-size:48px;margin-bottom:12px;}
+.order-empty .oe-text{font-size:14px;font-weight:500;color:#555;}
+
+/* ── 消息中心 ── */
+.msg-scroll{flex:1;overflow-y:auto;background:#f5f5f5;min-height:0;}
+.msg-scroll::-webkit-scrollbar{display:none;}
+.msg-conv-list{padding:8px 0 8px;}
+.msg-conv{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #f5f5f5;cursor:pointer;transition:background .15s;}
+.msg-conv:active{background:#fafafa;}
+.msg-conv:last-child{border-bottom:none;}
+.msg-conv-ava{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;position:relative;}
+.msg-conv-ava.online::after{content:'';position:absolute;bottom:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#1AAD19;border:2px solid #fff;}
+.msg-conv-body{flex:1;min-width:0;}
+.msg-conv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.msg-conv-name{font-size:14px;font-weight:600;color:#1a1a1a;}
+.msg-conv-time{font-size:11px;color:#bbb;flex-shrink:0;}
+.msg-conv-preview{font-size:12px;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.msg-conv-preview .unread-dot{width:8px;height:8px;border-radius:50%;background:#f03c3c;flex-shrink:0;display:none;}
+.msg-conv-preview .unread-dot.show{display:inline-block;}
+.msg-conv-badge{background:#f03c3c;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;min-width:18px;text-align:center;flex-shrink:0;}
+.msg-empty{text-align:center;padding:60px 20px;color:#999;}
+.msg-empty .me-icon{font-size:48px;margin-bottom:12px;}
+.msg-empty .me-text{font-size:14px;font-weight:500;color:#555;}
+
+/* ── 聊天 ── */
+.chat-container{display:none;flex-direction:column;flex:1;min-height:0;}
+.chat-container.active{display:flex;}
+.chat-header{height:44px;background:#fff;display:flex;align-items:center;padding:0 16px;gap:8px;border-bottom:1px solid #f0f0f0;flex-shrink:0;}
+.chat-back{font-size:20px;cursor:pointer;background:none;border:none;font-family:inherit;padding:4px;line-height:1;}
+.chat-user{flex:1;font-size:15px;font-weight:700;color:#1a1a1a;}
+.chat-user-status{font-size:11px;color:#1AAD19;}
+.chat-body{flex:1;overflow-y:auto;background:#f5f5f5;padding:16px;display:flex;flex-direction:column;gap:12px;}
+.chat-body::-webkit-scrollbar{display:none;}
+.chat-time-divider{text-align:center;font-size:11px;color:#bbb;margin:4px 0;}
+.chat-bubble{max-width:78%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.6;position:relative;word-break:break-word;}
+.chat-bubble.incoming{align-self:flex-start;background:#fff;border-bottom-left-radius:4px;color:#1a1a1a;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.chat-bubble.outgoing{align-self:flex-end;background:#1AAD19;color:#fff;border-bottom-right-radius:4px;}
+.chat-bubble .cb-time{font-size:10px;color:inherit;opacity:.6;margin-top:4px;display:block;text-align:right;}
+.chat-bubble.outgoing .cb-time{color:rgba(255,255,255,.7);}
+.chat-input-area{background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;border-top:1px solid #f0f0f0;flex-shrink:0;}
+.chat-input{flex:1;height:38px;border-radius:19px;background:#f5f5f5;border:none;outline:none;padding:0 16px;font-size:13px;color:#1a1a1a;font-family:inherit;}
+.chat-input::placeholder{color:#bbb;}
+.chat-send{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#1AAD19,#0a7a09);color:#fff;border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit;}
+
+/* ── 个人中心 ── */
+.profile-scroll{flex:1;overflow-y:auto;background:#f5f5f5;}
+.profile-scroll::-webkit-scrollbar{display:none;}
+.profile-header{background:linear-gradient(180deg,#1AAD19 0%,#0d9e0d 100%);padding:20px 16px 28px;}
+.profile-info{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.profile-ava{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid rgba(255,255,255,.5);}
+.profile-name{font-size:18px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;}
+.profile-school{font-size:12px;color:rgba(255,255,255,.8);margin-top:2px;}
+.profile-verified{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:2px 8px;border-radius:10px;font-size:10px;color:#fff;margin-top:4px;display:none;}
+.credit-bar{background:rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-around;}
+.credit-item{text-align:center;}
+.credit-num{font-size:20px;font-weight:900;color:#fff;}
+.credit-lbl{font-size:10px;color:rgba(255,255,255,.75);margin-top:2px;}
+.menu-card{background:#fff;margin:10px;border-radius:14px;overflow:hidden;}
+.menu-item{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #f5f5f5;cursor:pointer;gap:12px;}
+.menu-item:last-child{border-bottom:none;}
+.menu-item:active{background:#fafafa;}
+.menu-icon{font-size:20px;width:24px;text-align:center;}
+.menu-text{flex:1;font-size:14px;color:#1a1a1a;font-weight:500;}
+.menu-arrow{font-size:12px;color:#ccc;}
+.menu-badge{background:#f03c3c;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;}
+.menu-sub{font-size:11px;color:#999;}
+.menu-badge-green{background:#f0f9f0;color:#1AAD19;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:600;}
+
+/* ── 子页 ── */
+.subpage-scroll{flex:1;overflow-y:auto;background:#f5f5f5;}
+.subpage-scroll::-webkit-scrollbar{display:none;}
+.subpage-list{padding:10px;}
+.subpage-item{background:#fff;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.subpage-item:active{transform:scale(.98);}
+.subpage-emoji{width:52px;height:52px;border-radius:10px;background:#f9f9f9;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;}
+.subpage-body{flex:1;min-width:0;}
+.subpage-title{font-size:13px;font-weight:600;color:#1a1a1a;}
+.subpage-meta{font-size:11px;color:#999;margin-top:4px;}
+.subpage-right{text-align:right;}
+.subpage-price{font-size:16px;font-weight:900;color:#f03c3c;}
+.subpage-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:6px;margin-top:4px;display:inline-block;}
+.subpage-status.on{background:#f0f9f0;color:#1AAD19;}
+.subpage-status.off{background:#f5f5f5;color:#bbb;}
+.subpage-empty{text-align:center;padding:60px 20px;color:#999;}
+.subpage-empty .se-icon{font-size:48px;margin-bottom:12px;}
+.subpage-empty .se-text{font-size:14px;font-weight:500;color:#555;}
+
+/* ── 学号认证 ── */
+.verify-card{background:#fff;margin:10px;border-radius:14px;padding:20px;text-align:center;}
+.verify-card .vc-icon{font-size:48px;margin-bottom:12px;}
+.verify-card .vc-title{font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:4px;}
+.verify-card .vc-sub{font-size:12px;color:#999;margin-bottom:20px;line-height:1.6;}
+.verify-input{width:100%;height:46px;border-radius:12px;background:#f5f5f5;border:none;outline:none;padding:0 16px;font-size:15px;color:#1a1a1a;font-family:inherit;margin-bottom:12px;transition:box-shadow .2s;}
+.verify-input:focus{box-shadow:0 0 0 2px rgba(26,173,25,.3);background:#fff;}
+.verify-input::placeholder{color:#bbb;}
+.verify-row{display:flex;gap:10px;}
+.verify-row .verify-input{flex:1;}
+.verify-btn{width:100%;height:46px;border-radius:23px;background:linear-gradient(90deg,#1AAD19,#0d8f0d);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(26,173,25,.3);margin-top:4px;}
+.verify-skip{width:100%;height:40px;border-radius:20px;background:none;color:#999;font-size:13px;border:none;cursor:pointer;font-family:inherit;margin-top:10px;}
+.verify-success{display:none;text-align:center;padding:20px;}
+.verify-success .vs-icon{font-size:56px;margin-bottom:12px;}
+.verify-success .vs-title{font-size:20px;font-weight:900;color:#1a1a1a;margin-bottom:4px;}
+.verify-success .vs-sub{font-size:13px;color:#999;line-height:1.6;}
+.account-info-card{background:#fff;margin:10px;border-radius:14px;padding:20px;display:flex;align-items:center;gap:16px;}
+.ai-ava{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#1AAD19,#0a7a09);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;flex-shrink:0;}
+.ai-info{flex:1;}
+.ai-name{font-size:16px;font-weight:700;color:#1a1a1a;}
+.ai-id{font-size:12px;color:#999;margin-top:2px;}
+.ai-school{font-size:12px;color:#1AAD19;margin-top:2px;}
+
+/* ── Toast & Modal ── */
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(0,0,0,.8);color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;font-weight:500;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;backdrop-filter:blur(10px);white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal-sheet{background:#fff;border-radius:24px 24px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));width:100%;max-width:375px;margin:0 auto;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);text-align:center;}
+.modal-overlay.show .modal-sheet{transform:translateY(0);}
+.modal-icon{font-size:60px;margin-bottom:16px;}
+.modal-title{font-size:22px;font-weight:900;color:#1a1a1a;margin-bottom:8px;}
+.modal-sub{font-size:14px;color:#999;line-height:1.6;margin-bottom:24px;}
+.modal-btn{width:100%;height:50px;border-radius:25px;background:linear-gradient(90deg,#1AAD19,#0d8f0d);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(26,173,25,.3);}
+</style>
+</head>
+<body>
+
+<div class="page-title">YIHUHE · SDU QINGDAO</div>
+<div class="page-sub">易物盒 · 山东大学青岛校区</div>
+<div class="page-tag">📱 青岛校区校内二手交易 · 学号认证 · 担保交易</div>
+
+<div class="phone-wrap">
+  <div class="phone-shell">
+    <div class="btn-left"></div>
+    <div class="btn-left2"></div>
+    <div class="phone-inner">
+      <div class="status-bar" id="global-status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons"><span>▲</span><span>WiFi</span><span>🔋</span></div>
+      </div>
+
+      <!-- ══ 登录 ══ -->
+      <div class="screen active" id="screen-login">
+        <div class="login-scroll">
+          <div class="login-logo">
+            <div class="ll-icon">📦</div>
+            <div class="ll-title">易物盒</div>
+            <div class="ll-sub">山东大学青岛校区 · 校园二手交易平台</div>
+          </div>
+          <div class="login-card">
+            <label class="login-label">学号</label>
+            <input class="login-input" id="login-id" type="text" placeholder="请输入学号" maxlength="12">
+            <label class="login-label">密码</label>
+            <input class="login-input" id="login-pwd" type="password" placeholder="请输入密码" onkeydown="if(event.key==='Enter')doLogin()">
+            <div class="login-error" id="login-error">学号或密码错误，请重试</div>
+            <button class="login-btn" onclick="doLogin()">登 录</button>
+            <div class="login-divider">其他方式</div>
+            <button class="login-guest" onclick="guestLogin()">👤 游客浏览</button>
+          </div>
+          <div class="login-hint">首次登录自动注册 · 建议使用真实学号体验完整功能</div>
+        </div>
+      </div>
+
+      <!-- ══ 学号认证 ══ -->
+      <div class="screen" id="screen-verify">
+        <div class="nav-bar">
+          <button class="nav-icon" onclick="navigateBack()">←</button>
+          <span class="nav-title">学号认证</span>
+          <span class="nav-right-placeholder"></span>
+        </div>
+        <div style="flex:1;overflow-y:auto;background:#f5f5f5;">
+          <div class="verify-card" style="margin-top:10px;" id="verify-card">
+            <div class="vc-icon" id="verify-icon">🎓</div>
+            <div class="vc-title" id="verify-title">山东大学青岛校区学号认证</div>
+            <div class="vc-sub" id="verify-sub">认证后可获得"学号已认证"标识<br>提升交易可信度 · 仅用于验证在校身份</div>
+            <div id="verify-form">
+              <input class="verify-input" id="verify-realname" type="text" placeholder="请输入真实姓名">
+              <div class="verify-row">
+                <input class="verify-input" id="verify-studentid" type="text" placeholder="学号">
+                <input class="verify-input" id="verify-college" type="text" placeholder="学院" style="flex:0.8;">
+              </div>
+              <button class="verify-btn" onclick="doVerify()">立即认证</button>
+              <button class="verify-skip" onclick="navigateBack()">暂不认证，先逛逛</button>
+            </div>
+            <div class="verify-success" id="verify-success">
+              <div class="vs-icon">✅</div>
+              <div class="vs-title">认证成功！</div>
+              <div class="vs-sub" id="verify-success-info">山东大学青岛校区 · 计算机科学与技术学院<br>学号 2024XXXXXX · 已通过实名认证</div>
+            </div>
+          </div>
+          <div style="padding:0 10px 20px;">
+            <div style="background:#fff;border-radius:14px;padding:16px;font-size:12px;color:#999;line-height:1.8;">
+              <strong style="color:#333;">🔒 隐私说明</strong><br>
+              · 学号信息仅用于身份验证，不会被公开显示<br>
+              · 认证后将在个人页面展示"学号已认证"标识<br>
+              · 我们不会将你的个人信息用于其他用途
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 首页 ══ -->
+      <div class="screen" id="screen-home">
+        <div class="home-scroll">
+          <div class="search-bar-wrap">
+            <div class="search-bar">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="search-input" placeholder="搜索教材、电子产品…">
+              <button class="search-go" id="search-btn">搜索</button>
+            </div>
+          </div>
+          <div class="banner" onclick="goPublish()">
+            <div class="banner-circle"></div>
+            <div class="banner-circle2"></div>
+            <div class="banner-text">
+              <div class="banner-title">毕业季 · 闲置出清</div>
+              <div class="banner-sub">青岛校区校内担保交易 · 安心买卖</div>
+            </div>
+            <div class="banner-badge">免费发布 →</div>
+          </div>
+          <div style="background:#fff;margin-top:8px;">
+            <div class="section-row">
+              <span class="sr-title">分类浏览</span>
+            </div>
+            <div class="category-row" id="cat-row">
+              <button class="cat-item active" data-cat="all"><div class="cat-icon" style="background:#e8f5e9;">🌐</div><div class="cat-label">全部</div></button>
+              <button class="cat-item" data-cat="教材书籍"><div class="cat-icon" style="background:#fff3e0;">📚</div><div class="cat-label">教材书籍</div></button>
+              <button class="cat-item" data-cat="数码电子"><div class="cat-icon" style="background:#e3f2fd;">💻</div><div class="cat-label">数码电子</div></button>
+              <button class="cat-item" data-cat="服装鞋包"><div class="cat-icon" style="background:#fce4ec;">👟</div><div class="cat-label">服装鞋包</div></button>
+              <button class="cat-item" data-cat="运动户外"><div class="cat-icon" style="background:#e8f5e9;">🏀</div><div class="cat-label">运动户外</div></button>
+              <button class="cat-item" data-cat="生活用品"><div class="cat-icon" style="background:#f3e5f5;">💡</div><div class="cat-label">生活用品</div></button>
+              <button class="cat-item" data-cat="其他"><div class="cat-icon" style="background:#f1f8e9;">🎸</div><div class="cat-label">其他</div></button>
+            </div>
+          </div>
+          <div class="section-row" style="background:#f5f5f5;padding-top:16px;">
+            <span class="sr-title" id="section-title">附近好物</span>
+            <button class="sr-more" id="clear-filter" style="display:none;" onclick="clearFilter()">清除筛选 ✕</button>
+          </div>
+          <div class="goods-grid" id="goods-grid"></div>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-item active"><div class="ti">🏠</div><div class="tl" style="color:#1AAD19;">首页</div></button>
+          <button class="tab-item" onclick="showScreen('messages')"><div class="ti">💬</div><div class="tl">消息</div></button>
+          <button class="tab-item" onclick="goPublish()"><div class="tab-fab">+</div></button>
+          <button class="tab-item" onclick="showScreen('order')"><div class="ti">📋</div><div class="tl">订单</div></button>
+          <button class="tab-item" onclick="showScreen('profile')"><div class="ti">👤</div><div class="tl">我的</div></button>
+        </div>
+      </div>
+
+      <!-- ══ 商品详情 ══ -->
+      <div class="screen" id="screen-detail">
+        <div class="nav-bar">
+          <button class="nav-icon" onclick="goBackFromDetail()">←</button>
+          <span class="nav-title">商品详情</span>
+          <button class="nav-action" id="detail-fav-btn" onclick="toggleFavorite()">♡ 收藏</button>
+        </div>
+        <div class="detail-scroll">
+          <div class="detail-imgs" id="detail-emoji">
+            <div class="detail-img-scroll" id="detail-img-scroll"></div>
+            <div class="img-dots" id="detail-img-dots"></div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-price"><span class="detail-price-unit">¥</span><span id="detail-price">18</span><span class="detail-original">原价 ¥<span id="detail-original">320</span></span></div>
+            <div class="detail-title-text" id="detail-title">高等数学（上册）同济第七版</div>
+            <div class="detail-tags" id="detail-tags"></div>
+            <div class="detail-info-row"><span>发布于 <span id="detail-time">2天前</span></span><span>❤️ <span id="detail-fav-count">12</span> · 👁️ <span id="detail-view-count">86</span></span></div>
+          </div>
+          <div class="seller-card">
+            <div class="seller-ava" id="detail-seller-ava">👩‍🎓</div>
+            <div class="seller-info">
+              <div class="seller-nm"><span id="detail-seller-name">李同学</span><span class="sdu-badge">青岛校区认证</span></div>
+              <div class="seller-cr" id="detail-seller-cr">⭐ 信用分 4.9 · 已完成 23 笔交易</div>
+            </div>
+            <button class="seller-btn" onclick="openChatFromDetail()">聊一聊</button>
+          </div>
+          <div class="desc-card">
+            <div class="desc-label">📝 商品描述</div>
+            <div class="desc-text" id="detail-desc">同济第七版高数上册，书内有部分铅笔笔记，可擦除。</div>
+          </div>
+          <div style="height:20px;"></div>
+        </div>
+        <div class="detail-action">
+          <button class="btn-chat" onclick="openChatFromDetail()">💬 聊一聊</button>
+          <button class="btn-buy" onclick="buyNow()">🔒 担保购买</button>
+        </div>
+      </div>
+
+      <!-- ══ 发布 ══ -->
+      <div class="screen" id="screen-publish">
+        <div class="nav-bar">
+          <button class="nav-icon" onclick="goBackFromPublish()">←</button>
+          <span class="nav-title">发布闲置</span>
+          <button class="nav-action" onclick="submitPublish()">发布</button>
+        </div>
+        <div class="publish-scroll">
+          <div class="upload-area">
+            <div style="font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:12px;">📷 商品图片 <span style="color:#bbb;font-weight:400;font-size:11px;">最多9张 · 可拖动调整顺序</span></div>
+            <div class="upload-grid" id="upload-grid">
+              <div class="upload-box" onclick="document.getElementById('file-input').click()" id="upload-add-btn"><div class="ub-icon">+</div><div class="ub-text">添加图片</div></div>
+            </div>
+            <input type="file" id="file-input" accept="image/*" multiple style="display:none" onchange="handleImageSelect(event)">
+          </div>
+          <div class="ai-price-bar" id="ai-suggest">
+            <div class="ai-icon">🤖</div>
+            <div class="ai-text">AI识别为 <strong id="ai-category">教材书籍</strong><br>同类商品建议定价区间</div>
+            <div class="ai-price-val" id="ai-price">¥15~25</div>
+          </div>
+          <div class="form-card">
+            <div class="form-row"><div class="form-label">标题</div><input class="form-input" id="pub-title" placeholder="描述你的商品…"></div>
+            <div class="form-row">
+              <div class="form-label">分类</div>
+              <select class="form-select" id="pub-category">
+                <option value="教材书籍">教材书籍</option><option value="数码电子">数码电子</option><option value="服装鞋包">服装鞋包</option><option value="运动户外">运动户外</option><option value="生活用品">生活用品</option><option value="其他">其他</option>
+              </select>
+              <span class="form-hint">AI识别</span><span class="form-arrow">›</span>
+            </div>
+            <div class="form-row">
+              <div class="form-label">成色</div>
+              <div class="cond-row" id="cond-row">
+                <button class="cond-btn" data-cond="全新">全新</button>
+                <button class="cond-btn on" data-cond="9成新">9成新</button>
+                <button class="cond-btn" data-cond="8成新">8成新</button>
+                <button class="cond-btn" data-cond="7成新">7成新</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-label">定价</div>
+              <input class="form-input price-input" type="number" id="pub-price" placeholder="0.00">
+              <div style="font-size:13px;color:#ccc;flex-shrink:0;">元</div>
+            </div>
+            <div class="form-row">
+              <div class="form-label">地点</div>
+              <input class="form-input" id="pub-location" placeholder="如：凤凰居">
+            </div>
+            <div class="form-row" style="align-items:flex-start;padding-top:12px;">
+              <div class="form-label">描述</div>
+              <textarea class="form-input" id="pub-desc" style="height:60px;resize:none;line-height:1.6;" placeholder="补充描述（选填）"></textarea>
+            </div>
+          </div>
+          <button class="publish-btn" onclick="submitPublish()">🚀 立即发布</button>
+        </div>
+      </div>
+
+      <!-- ══ 消息中心 ══ -->
+      <div class="screen" id="screen-messages">
+        <div class="nav-bar" style="border-bottom:1px solid #f0f0f0;">
+          <span class="nav-title">消息</span>
+          <span class="nav-right-placeholder"></span>
+        </div>
+        <!-- 会话列表 -->
+        <div id="msg-conv-list" class="msg-scroll">
+          <div class="msg-conv-list" id="msg-conv-container"></div>
+        </div>
+        <!-- 聊天视图 -->
+        <div class="chat-container" id="chat-container">
+          <div class="chat-header">
+            <button class="chat-back" onclick="closeChat()">←</button>
+            <div>
+              <div class="chat-user" id="chat-user-name">王同学</div>
+              <div class="chat-user-status" id="chat-user-status">在线</div>
+            </div>
+          </div>
+          <div class="chat-body" id="chat-body"></div>
+          <div class="chat-input-area">
+            <input class="chat-input" id="chat-input" type="text" placeholder="输入消息…" onkeydown="if(event.key==='Enter')sendMessage()">
+            <button class="chat-send" onclick="sendMessage()">➤</button>
+          </div>
+        </div>
+        <div class="tab-bar" id="msg-tab-bar">
+          <button class="tab-item" onclick="showScreen('home')"><div class="ti">🏠</div><div class="tl">首页</div></button>
+          <button class="tab-item active"><div class="ti">💬</div><div class="tl" style="color:#1AAD19;">消息</div></button>
+          <button class="tab-item" onclick="goPublish()"><div class="tab-fab">+</div></button>
+          <button class="tab-item" onclick="showScreen('order')"><div class="ti">📋</div><div class="tl">订单</div></button>
+          <button class="tab-item" onclick="showScreen('profile')"><div class="ti">👤</div><div class="tl">我的</div></button>
+        </div>
+      </div>
+
+      <!-- ══ 订单 ══ -->
+      <div class="screen" id="screen-order">
+        <div class="nav-bar">
+          <button class="nav-icon" onclick="goBackFromOrder()">←</button>
+          <span class="nav-title">担保交易</span>
+          <span class="nav-icon">？</span>
+        </div>
+        <div class="order-scroll" id="order-scroll">
+          <div class="order-empty"><div class="oe-icon">📋</div><div class="oe-text">暂无进行中的订单</div><div style="font-size:12px;color:#bbb;margin-top:4px;">去首页逛逛，遇到心仪好物就下手吧</div></div>
+        </div>
+      </div>
+
+      <!-- ══ 个人中心 ══ -->
+      <div class="screen" id="screen-profile">
+        <div class="profile-scroll">
+          <div class="profile-header">
+            <div class="profile-info">
+              <div class="profile-ava">👩‍🎓</div>
+              <div>
+                <div class="profile-name"><span id="prof-display-name">李同学</span></div>
+                <div class="profile-school" id="prof-school">山东大学青岛校区 · <span id="prof-college">计算机科学与技术学院</span> · <span id="prof-grade">大三</span></div>
+                <div class="profile-verified" id="prof-verified-badge">✓ 学号已认证</div>
+              </div>
+            </div>
+            <div class="credit-bar">
+              <div class="credit-item"><div class="credit-num" id="prof-credit">92</div><div class="credit-lbl">信用分</div></div>
+              <div class="credit-item"><div class="credit-num" id="prof-deals">23</div><div class="credit-lbl">已成交</div></div>
+              <div class="credit-item"><div class="credit-num" id="prof-rating">4.9</div><div class="credit-lbl">综合评分</div></div>
+              <div class="credit-item"><div class="credit-num" id="prof-disputes">0</div><div class="credit-lbl">纠纷次数</div></div>
+            </div>
+          </div>
+          <div class="menu-card" style="margin-top:10px;">
+            <div class="menu-item" onclick="showScreen('messages')">
+              <div class="menu-icon">💬</div><span class="menu-text">消息中心</span><span class="menu-badge" id="prof-msg-badge" style="display:none;">0</span><span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="showScreen('order')">
+              <div class="menu-icon">📋</div><span class="menu-text">我的订单</span><span class="menu-badge" id="prof-order-badge" style="display:none;">0</span><span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="showMyListings()">
+              <div class="menu-icon">📦</div><span class="menu-text">我发布的商品</span><span class="menu-sub" id="prof-listing-count">0件在售</span><span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="showFavorites()">
+              <div class="menu-icon">❤️</div><span class="menu-text">我的收藏</span><span class="menu-sub" id="prof-fav-count">0件</span><span class="menu-arrow">›</span>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-item" onclick="showScreen('verify')">
+              <div class="menu-icon">🎓</div><span class="menu-text">学号认证</span><span class="menu-badge-green" id="prof-verify-status">未认证</span><span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="showToast('我的评价')">
+              <div class="menu-icon">⭐</div><span class="menu-text">我的评价</span><span class="menu-arrow">›</span>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-item" onclick="showAccountSettings()">
+              <div class="menu-icon">⚙️</div><span class="menu-text">账号设置</span><span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="showToast('帮助与反馈')">
+              <div class="menu-icon">❓</div><span class="menu-text">帮助与反馈</span><span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="doLogout()">
+              <div class="menu-icon">🚪</div><span class="menu-text" style="color:#f03c3c;">退出登录</span><span class="menu-arrow">›</span>
+            </div>
+          </div>
+          <div style="height:20px;"></div>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-item" onclick="showScreen('home')"><div class="ti">🏠</div><div class="tl">首页</div></button>
+          <button class="tab-item" onclick="showScreen('messages')"><div class="ti">💬</div><div class="tl">消息</div></button>
+          <button class="tab-item" onclick="goPublish()"><div class="tab-fab">+</div></button>
+          <button class="tab-item" onclick="showScreen('order')"><div class="ti">📋</div><div class="tl">订单</div></button>
+          <button class="tab-item active"><div class="ti">👤</div><div class="tl" style="color:#1AAD19;">我的</div></button>
+        </div>
+      </div>
+
+      <!-- ══ 账号设置 ══ -->
+      <div class="screen" id="screen-account">
+        <div class="nav-bar">
+          <button class="nav-icon" onclick="navigateBack()">←</button>
+          <span class="nav-title">账号设置</span>
+          <span class="nav-right-placeholder"></span>
+        </div>
+        <div style="flex:1;overflow-y:auto;background:#f5f5f5;">
+          <div class="account-info-card" style="margin-top:10px;">
+            <div class="ai-ava">👩‍🎓</div>
+            <div class="ai-info">
+              <div class="ai-name" id="acc-name">李同学</div>
+              <div class="ai-id" id="acc-id">学号：<span id="acc-studentid">2024XXXXXX</span></div>
+              <div class="ai-school" id="acc-school">山东大学青岛校区 · <span id="acc-college">计算机科学与技术学院</span></div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-item" onclick="showScreen('verify')"><div class="menu-icon">🎓</div><span class="menu-text">学号认证</span><span class="menu-badge-green" id="acc-verify-status">未认证</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item" onclick="showToast('修改密码')"><div class="menu-icon">🔑</div><span class="menu-text">修改密码</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item" onclick="showToast('修改昵称')"><div class="menu-icon">✏️</div><span class="menu-text">修改昵称</span><span class="menu-arrow">›</span></div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-item" onclick="showToast('关于易物盒')"><div class="menu-icon">ℹ️</div><span class="menu-text">关于易物盒</span><span class="menu-sub">v2.0</span><span class="menu-arrow">›</span></div>
+            <div class="menu-item" onclick="doLogout()"><div class="menu-icon">🚪</div><span class="menu-text" style="color:#f03c3c;">退出登录</span><span class="menu-arrow">›</span></div>
+          </div>
+          <div style="height:20px;"></div>
+        </div>
+      </div>
+
+      <!-- ══ 我的发布/收藏 ══ -->
+      <div class="screen" id="screen-subpage">
+        <div class="nav-bar">
+          <button class="nav-icon" onclick="goBackFromSubpage()">←</button>
+          <span class="nav-title" id="subpage-title">我发布的商品</span>
+          <span class="nav-right-placeholder"></span>
+        </div>
+        <div class="subpage-scroll" id="subpage-list"></div>
+      </div>
+
+    </div><!-- phone-inner -->
+  </div><!-- phone-shell -->
+</div><!-- phone-wrap -->
+
+<div class="toast" id="toast"></div>
+
+<!-- 发布成功弹窗 -->
+<div class="modal-overlay" id="pub-modal">
+  <div class="modal-sheet">
+    <div class="modal-icon">🎉</div>
+    <div class="modal-title">发布成功！</div>
+    <div class="modal-sub">你的商品已上架<br>平台会为你匹配青岛校区的买家</div>
+    <button class="modal-btn" onclick="closePublishModal()">查看我的商品 →</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════ DATA ═══════════════════════════════
+const DEFAULT_GOODS = [
+  { id:1, emoji:'📖', title:'高等数学（上册）同济第七版', price:18, original:320, category:'教材书籍', seller:'李', condition:'9成新', dist:'凤凰居 · 200m', desc:'同济第七版高数上册，书内有部分铅笔笔记，可擦除。保存良好，封面略有磨损。可凤凰居楼下自取。', sellerRating:4.9, views:86, favoritesCount:12, publishedAt:Date.now()-2*86400000, sold:false, images:[] },
+  { id:2, emoji:'🎧', title:'Sony WH-1000XM4 无线降噪耳机', price:1080, original:2200, category:'数码电子', seller:'王', condition:'8成新', dist:'振声苑 · 380m', desc:'耳机功能正常，降噪效果完好，附原装充电线和收纳包。买来半年，使用频率不高。', sellerRating:5.0, views:134, favoritesCount:28, publishedAt:Date.now()-3*86400000, sold:false, images:[] },
+  { id:3, emoji:'🚲', title:'捷安特山地自行车 24速变速', price:360, original:1800, category:'运动户外', seller:'张', condition:'7成新', dist:'曦园食堂 · 450m', desc:'骑了一年，变速正常，轮胎刚换，刹车灵敏。毕业出，不刀。已做全面保养。', sellerRating:4.7, views:210, favoritesCount:15, publishedAt:Date.now()-5*86400000, sold:false, images:[] },
+  { id:4, emoji:'💡', title:'台灯 LED护眼 全新未拆封', price:45, original:89, category:'生活用品', seller:'陈', condition:'全新', dist:'凤凰居 · 120m', desc:'全新未拆封，收到拆箱发现买重了，直接出。白光三档调节，护眼无频闪。', sellerRating:4.8, views:67, favoritesCount:8, publishedAt:Date.now()-1*86400000, sold:false, images:[] },
+  { id:5, emoji:'🎮', title:'Switch OLED 白色 含多款游戏', price:2600, original:3499, category:'数码电子', seller:'赵', condition:'9成新', dist:'博物馆 · 300m', desc:'Switch OLED白色，附原装底座、手柄、充电线。含马卡龙、健身环、马里奥赛车。', sellerRating:4.9, views:412, favoritesCount:45, publishedAt:Date.now()-4*86400000, sold:false, images:[] },
+  { id:6, emoji:'🧴', title:'护肤品一批（未开封）', price:230, original:480, category:'生活用品', seller:'周', condition:'全新', dist:'凤凰居 · 200m', desc:'换了护肤品牌，全新未开封。含玻尿酸精华×2、防晒SPF50×2、洁面×1。', sellerRating:4.6, views:93, favoritesCount:11, publishedAt:Date.now()-6*86400000, sold:false, images:[] },
+];
+
+// ═══════════════════════════════ STATE ═══════════════════════════════
+let activeCategory='all', searchQuery='', detailGoodId=null, subpageMode='listings', pubEmoji='📚', pubImages=[], orders=[], screenStack=['login'];
+let currentUser=loadData('yh_user',null), isLoggedIn=!!currentUser, verifiedInfo=loadData('yh_verified',{})[currentUser?.id]||null;
+let goodsData=loadData('yh_goods',DEFAULT_GOODS), favorites=new Set(loadData('yh_favs',[])), myGoods=loadData('yh_mygoods',[]);
+function loadUserStats(){const d={credit:92,deals:23,rating:4.9,disputes:0};return currentUser?loadData('yh_stats_'+currentUser.id,d)||d:loadData('yh_stats',d);}
+let userStats=loadUserStats();
+
+// ═══════════════════════════════ 消息数据 ═══════════════════════════════
+const MOCK_CONVERSATIONS = [
+  { id:'conv1', name:'王同学', avatar:'👨‍🎓', lastMsg:'耳机还在吗？我想看看', time:Date.now()-10*60000, unread:2, online:true, bg:'#e3f2fd' },
+  { id:'conv2', name:'张同学', avatar:'👨‍🎓', lastMsg:'自行车能小刀吗？', time:Date.now()-2*3600000, unread:0, online:false, bg:'#e8f5e9' },
+  { id:'conv3', name:'陈同学', avatar:'👩‍🎓', lastMsg:'好的，明天下午凤凰居见', time:Date.now()-5*3600000, unread:1, online:true, bg:'#fff3e0' },
+  { id:'conv4', name:'系统通知', avatar:'📢', lastMsg:'你的商品"高等数学"已被收藏', time:Date.now()-8*3600000, unread:0, online:false, bg:'#f5f5f5' },
+];
+const MOCK_MESSAGES = {
+  conv1:[
+    { id:'m1', content:'你好，请问这个耳机还在吗？', time:Date.now()-30*60000, from:'them' },
+    { id:'m2', content:'在的，功能都正常，用了半年左右', time:Date.now()-25*60000, from:'me' },
+    { id:'m3', content:'价格还能便宜点吗？', time:Date.now()-15*60000, from:'them' },
+    { id:'m4', content:'最低1000吧，送充电线和收纳包', time:Date.now()-12*60000, from:'me' },
+    { id:'m5', content:'好的，我考虑一下', time:Date.now()-10*60000, from:'them' },
+  ],
+  conv2:[
+    { id:'m6', content:'自行车还在吗？', time:Date.now()-3*3600000, from:'them' },
+    { id:'m7', content:'在的，刚换的轮胎', time:Date.now()-135*60000, from:'me' },
+    { id:'m8', content:'能小刀吗？300行不行', time:Date.now()-130*60000, from:'them' },
+    { id:'m9', content:'最低330了，刚做的保养', time:Date.now()-125*60000, from:'me' },
+  ],
+  conv3:[
+    { id:'m10', content:'台灯还在吗？我要了', time:Date.now()-6*3600000, from:'them' },
+    { id:'m11', content:'在的，全新未拆封', time:Date.now()-5.5*3600000, from:'me' },
+    { id:'m12', content:'明天下午凤凰居楼下见？', time:Date.now()-5.2*3600000, from:'them' },
+    { id:'m13', content:'好的，明天下午凤凰居见', time:Date.now()-5*3600000, from:'me' },
+  ],
+  conv4:[
+    { id:'m14', content:'📢 系统通知', time:Date.now()-8*3600000, from:'them' },
+    { id:'m15', content:'你的商品"高等数学（上册）同济第七版"被 赵同学 收藏了', time:Date.now()-8*3600000, from:'them' },
+    { id:'m16', content:'你的商品"台灯 LED护眼"被 王同学 收藏了', time:Date.now()-7*3600000, from:'them' },
+  ],
+};
+let activeConvId = null;
+
+// ═══════════════════════════════ 持久化 ═══════════════════════════════
+function loadData(k,def){try{const d=localStorage.getItem(k);return d?JSON.parse(d):def}catch(e){return def}}
+function save(k,d){localStorage.setItem(k,JSON.stringify(d))}
+function saveAll(){save('yh_goods',goodsData);save('yh_favs',[...favorites]);save('yh_mygoods',myGoods);if(currentUser)save('yh_stats_'+currentUser.id,userStats);else save('yh_stats',userStats);}
+
+// ═══════════════════════════════ 工具 ═══════════════════════════════
+function getAllGoods(){return[...goodsData,...myGoods]}
+function getGoodById(id){return getAllGoods().find(g=>g.id===id)}
+function nextId(){const a=getAllGoods();return a.length?Math.max(...a.map(g=>g.id))+1:1}
+function timeAgo(t){const d=Date.now()-t;if(d<6e4)return'刚刚';if(d<36e5)return Math.floor(d/6e4)+'分钟前';if(d<864e5)return Math.floor(d/36e5)+'小时前';const day=Math.floor(d/864e5);return day<30?day+'天前':Math.floor(day/30)+'个月前';}
+function getFilteredGoods(){let l=getAllGoods().filter(g=>!g.sold);if(activeCategory&&activeCategory!=='all')l=l.filter(g=>g.category===activeCategory);if(searchQuery.trim()){const q=searchQuery.trim().toLowerCase();l=l.filter(g=>g.title.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q))}return l;}
+
+// ═══════════════════════════════ 登录 ═══════════════════════════════
+function doLogin(){
+  const id=document.getElementById('login-id').value.trim(),pwd=document.getElementById('login-pwd').value.trim(),err=document.getElementById('login-error');
+  if(!id||!pwd){err.textContent='请输入学号和密码';err.style.display='block';return}
+  const users=loadData('yh_users',{});
+  if(users[id]){if(users[id].password!==pwd){err.textContent='密码错误';err.style.display='block';return}}
+  else{users[id]={password:pwd,name:id+'同学',createdAt:Date.now()};save('yh_users',users)}
+  currentUser={id,name:users[id].name};save('yh_user',currentUser);isLoggedIn=true;userStats=loadUserStats();
+  const v=loadData('yh_verified',{});verifiedInfo=v[currentUser.id]||null;
+  screenStack=['home'];showScreen('home');renderGoodsGrid();updateProfileUI();showToast('欢迎回来，'+currentUser.name+' 👋');
+}
+function guestLogin(){currentUser={id:'guest',name:'游客'};save('yh_user',currentUser);isLoggedIn=true;verifiedInfo=null;userStats=loadUserStats();screenStack=['home'];showScreen('home');renderGoodsGrid();updateProfileUI();showToast('欢迎来到易物盒 👋');}
+function doLogout(){currentUser=null;isLoggedIn=false;save('yh_user',null);screenStack=['login'];document.getElementById('login-id').value='';document.getElementById('login-pwd').value='';document.getElementById('login-error').style.display='none';activeConvId=null;showScreen('login');showToast('已退出登录 👋');}
+
+// ═══════════════════════════════ 认证 ═══════════════════════════════
+function doVerify(){
+  const name=document.getElementById('verify-realname').value.trim(),sid=document.getElementById('verify-studentid').value.trim(),college=document.getElementById('verify-college').value.trim();
+  if(!name){showToast('请输入真实姓名');return}if(!sid||sid.length<8){showToast('请输入有效的学号');return}if(!college){showToast('请输入学院名称');return}
+  const v=loadData('yh_verified',{}),key=currentUser?currentUser.id:'guest';v[key]={name,studentId:sid,college,college,verifiedAt:Date.now()};save('yh_verified',v);verifiedInfo=v[key];
+  document.getElementById('verify-form').style.display='none';document.getElementById('verify-success').style.display='block';
+  document.getElementById('verify-success-info').innerHTML=`山东大学青岛校区 · ${college}<br>学号 ${sid} · 已通过实名认证`;updateProfileUI();showToast('🎉 学号认证成功！');
+}
+function updateVerifyUI(){
+  const v=loadData('yh_verified',{}),info=v[currentUser?currentUser.id:'guest'];verifiedInfo=info;
+  document.querySelectorAll('#prof-verify-status,#acc-verify-status').forEach(el=>{el.textContent=info?'已认证':'未认证';el.style.color=info?'#1AAD19':'#999';el.style.background=info?'#f0f9f0':'#f5f5f5';});
+  const badge=document.getElementById('prof-verified-badge');
+  if(info){badge.style.display='inline-flex';badge.textContent='✓ 学号已认证';if(info.name)document.getElementById('prof-display-name').textContent=info.name+'同学';if(info.studentId)document.getElementById('acc-studentid').textContent=info.studentId;if(info.college){document.getElementById('prof-college').textContent=info.college;document.getElementById('acc-college').textContent=info.college;}}
+  else{badge.style.display='none'}
+  if(document.getElementById('verify-form')&&document.getElementById('verify-success')){
+    if(info){document.getElementById('verify-form').style.display='none';document.getElementById('verify-success').style.display='block';document.getElementById('verify-icon').textContent='✅';document.getElementById('verify-title').textContent='已通过学号认证';document.getElementById('verify-sub').textContent='';document.getElementById('verify-success-info').innerHTML=`山东大学青岛校区 · ${info.college}<br>学号 ${info.studentId} · 已通过实名认证`;}
+    else{document.getElementById('verify-form').style.display='block';document.getElementById('verify-success').style.display='none';document.getElementById('verify-icon').textContent='🎓';document.getElementById('verify-title').textContent='山东大学青岛校区学号认证';document.getElementById('verify-sub').innerHTML='认证后可获得"学号已认证"标识<br>提升交易可信度 · 仅用于验证在校身份';}
+  }
+}
+
+// ═══════════════════════════════ 导航 ═══════════════════════════════
+function showScreen(id){
+  if(id!=='login'&&!isLoggedIn){showScreen('login');return}
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('screen-'+id);if(el)el.classList.add('active');
+  updateTabBar(id);
+  if(id==='profile')updateProfileUI();
+  if(id==='order')renderOrders();
+  if(id==='home')renderGoodsGrid();
+  if(id==='verify')updateVerifyUI();
+  if(id==='messages')renderConversations();
+  if(id==='subpage')renderSubpage();
+  if(id==='publish')setTimeout(renderUploadGrid,30);
+}
+function updateTabBar(id){
+  document.querySelectorAll('.tab-bar').forEach(bar=>{bar.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));bar.querySelectorAll('.tl').forEach(l=>l.style.color='')});
+  if(!['home','order','profile','messages'].includes(id))return;
+  const map={home:0,messages:1,order:3,profile:4},items=document.getElementById('screen-'+id)?.querySelector?.('.tab-bar')?.querySelectorAll?.('.tab-item');
+  if(items&&map[id]!==undefined&&items[map[id]]){items[map[id]].classList.add('active');const tl=items[map[id]].querySelector('.tl');if(tl)tl.style.color='#1AAD19';}
+}
+function navigateTo(s){screenStack.push(s);showScreen(s);}
+function navigateBack(){if(screenStack.length>1)screenStack.pop();showScreen(screenStack[screenStack.length-1]);}
+function goPublish(){pubImages=[];navigateTo('publish');setTimeout(renderUploadGrid,50)}
+function focusSearch(){showScreen('home');setTimeout(()=>document.getElementById('search-input').focus(),200);}
+function goBackFromDetail(){navigateBack()}
+function goBackFromPublish(){navigateBack()}
+function goBackFromOrder(){navigateBack()}
+function goBackFromSubpage(){navigateBack()}
+function showAccountSettings(){navigateTo('account')}
+
+// ═══════════════════════════════ 首页渲染 ═══════════════════════════════
+function renderGoodsGrid(){
+  const grid=document.getElementById('goods-grid'),list=getFilteredGoods(),titleEl=document.getElementById('section-title'),clearEl=document.getElementById('clear-filter');
+  if(activeCategory!=='all'||searchQuery.trim()){titleEl.textContent=searchQuery.trim()?'搜索：'+searchQuery:activeCategory;clearEl.style.display='inline'}else{titleEl.textContent='附近好物';clearEl.style.display='none'}
+  if(list.length===0){grid.innerHTML='<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">没有找到相关商品</div><div style="color:#bbb;font-size:12px;margin-top:4px;">试试其他关键词或分类</div></div>';return}
+  grid.innerHTML=list.map(g=>{
+    const thumb=g.images?.length?`<img src="${g.images[0]}" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;">`:g.emoji;
+    return `<div class="good-card" onclick="goDetail(${g.id})"><div class="good-img" style="position:relative;">${thumb}<span class="good-tag-top">${g.condition}</span></div><div class="good-info"><div class="good-title">${g.title}</div><div class="good-price"><span>¥</span>${g.price}</div><div class="good-meta"><span class="good-tag">${g.category}</span><span class="good-dist">${g.dist||'校内'}</span></div><div class="good-seller"><div class="seller-avatar">${g.seller[0]}</div><span class="seller-name">${g.seller}同学 ⭐${g.sellerRating||'4.9'}</span></div></div></div>`;
+  }).join('');
+}
+function setupCategories(){document.querySelectorAll('#cat-row .cat-item').forEach(el=>{el.addEventListener('click',()=>{document.querySelectorAll('#cat-row .cat-item').forEach(c=>c.classList.remove('active'));el.classList.add('active');activeCategory=el.dataset.cat;renderGoodsGrid()})})}
+function setupSearch(){const i=document.getElementById('search-input'),b=document.getElementById('search-btn');function ds(){searchQuery=i.value;renderGoodsGrid()}b.addEventListener('click',ds);i.addEventListener('keydown',e=>{if(e.key==='Enter')ds()})}
+function clearFilter(){activeCategory='all';searchQuery='';document.getElementById('search-input').value='';document.querySelectorAll('#cat-row .cat-item').forEach(c=>c.classList.remove('active'));document.querySelector('#cat-row .cat-item[data-cat="all"]').classList.add('active');renderGoodsGrid()}
+
+// ═══════════════════════════════ 商品详情 ═══════════════════════════════
+function goDetail(id){
+  const g=getGoodById(id);if(!g){showToast('商品不存在');return}
+  detailGoodId=g.id;g.views=(g.views||0)+1;updateGoodData(g);
+  document.getElementById('detail-price').textContent=g.price;
+  document.getElementById('detail-original').textContent=g.original;document.getElementById('detail-title').textContent=g.title;
+  document.getElementById('detail-time').textContent=timeAgo(g.publishedAt);document.getElementById('detail-fav-count').textContent=g.favoritesCount;document.getElementById('detail-view-count').textContent=g.views;
+  const sa=document.getElementById('detail-seller-ava'),sx={'李':'👩‍🎓','王':'👨‍🎓','张':'👨‍🎓','陈':'👩‍🎓','赵':'👨‍🎓','周':'👩‍🎓'};
+  sa.textContent=sx[g.seller]||'👤';document.getElementById('detail-seller-name').innerHTML=g.seller+'同学<span class="sdu-badge">青岛校区认证</span>';
+  document.getElementById('detail-seller-cr').textContent=`⭐ 信用分 ${g.sellerRating||'4.9'} · 已完成 ${userStats.deals} 笔交易`;
+  document.getElementById('detail-desc').textContent=g.desc;
+  document.getElementById('detail-tags').innerHTML=`<span class="d-tag d-tag-green">${g.condition}</span><span class="d-tag d-tag-blue">${g.category}</span><span class="d-tag d-tag-orange">${g.dist||'校内可自取'}</span>`;
+  // Render images
+  const scrollEl=document.getElementById('detail-img-scroll'),dotsEl=document.getElementById('detail-img-dots');
+  const imgs=g.images?.length?g.images.filter(u=>u):[];
+  if(imgs.length){
+    scrollEl.innerHTML=imgs.map((url,i)=>`<img src="${url}" alt="商品图${i+1}" onclick="showToast('第${i+1}张')">`).join('');
+    dotsEl.innerHTML=imgs.map((_,i)=>`<div class="img-dot${i===0?' active':''}"></div>`).join('');
+    scrollEl.addEventListener('scroll',function syncDots(){const idx=Math.round(this.scrollLeft/this.clientWidth);dotsEl.querySelectorAll('.img-dot').forEach((d,i)=>d.classList.toggle('active',i===idx));},{passive:true});
+    // Hide emoji when images present
+    const emojiEl=document.getElementById('detail-emoji');emojiEl.style.fontSize=0;
+  }else{
+    scrollEl.innerHTML='';dotsEl.innerHTML='';
+    const emojiEl=document.getElementById('detail-emoji');emojiEl.style.fontSize='';
+    scrollEl.innerHTML=`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px;">${g.emoji}</div>`;
+  }
+  updateFavButton(id);navigateTo('detail');
+}
+function updateGoodData(g){const i=goodsData.findIndex(x=>x.id===g.id);if(i>=0){goodsData[i]=g;save('yh_goods',goodsData)}else{const i2=myGoods.findIndex(x=>x.id===g.id);if(i2>=0){myGoods[i2]=g;save('yh_mygoods',myGoods)}}}
+function updateFavButton(id){const b=document.getElementById('detail-fav-btn');b.textContent=favorites.has(id)?'❤️ 已收藏':'♡ 收藏';b.className='nav-action'+(favorites.has(id)?' nav-action-fav':'');}
+function toggleFavorite(){
+  if(!detailGoodId)return;const g=getGoodById(detailGoodId);if(!g)return;
+  if(favorites.has(detailGoodId)){favorites.delete(detailGoodId);g.favoritesCount=Math.max(0,(g.favoritesCount||0)-1);showToast('已取消收藏')}else{favorites.add(detailGoodId);g.favoritesCount=(g.favoritesCount||0)+1;showToast('已收藏 ❤️')}
+  updateGoodData(g);save('yh_favs',[...favorites]);updateFavButton(detailGoodId);document.getElementById('detail-fav-count').textContent=g.favoritesCount;updateProfileUI();
+}
+function buyNow(){
+  if(detailGoodId){const g=getGoodById(detailGoodId);if(g){orders.unshift({id:Date.now(),goodId:g.id,title:g.title,emoji:g.emoji,price:g.price,dist:g.dist,condition:g.condition,status:'paid',time:Date.now()});userStats.deals+=1;userStats.credit=Math.min(100,userStats.credit+1);saveAll();showToast('🎉 购买成功！前往订单查看进度');navigateTo('order');return}}
+  showToast('跳转担保支付中… 🔒');
+}
+
+// ═══════════════════════════════ 消息中心 ═══════════════════════════════
+function renderConversations(){
+  const container=document.getElementById('msg-conv-container');
+  if(MOCK_CONVERSATIONS.length===0){container.innerHTML='<div class="msg-empty"><div class="me-icon">💬</div><div class="me-text">没有找到相关联系人</div></div>';return}
+  container.innerHTML=MOCK_CONVERSATIONS.map(c=>{
+    const unreadDot = c.unread>0?'<span class="unread-dot show"></span>':'';
+    const badge = c.unread>0?`<span class="msg-conv-badge">${c.unread>99?'99+':c.unread}</span>`:'';
+    return `<div class="msg-conv" onclick="openChat('${c.id}')">
+      <div class="msg-conv-ava${c.online?' online':''}" style="background:${c.bg}">${c.avatar}</div>
+      <div class="msg-conv-body">
+        <div class="msg-conv-top"><span class="msg-conv-name">${c.name}</span><span class="msg-conv-time">${timeAgo(c.time)}</span></div>
+        <div class="msg-conv-preview">${unreadDot}${c.lastMsg}${badge}</div>
+      </div>
+    </div>`;
+  }).join('');
+  updateMsgBadge();
+}
+
+function openChat(convId){
+  activeConvId=convId;
+  document.getElementById('msg-conv-list').style.display='none';
+  document.getElementById('msg-tab-bar').style.display='none';
+  document.getElementById('chat-container').classList.add('active');
+  const conv=MOCK_CONVERSATIONS.find(c=>c.id===convId);
+  if(!conv)return;
+  document.getElementById('chat-user-name').textContent=conv.name;
+  document.getElementById('chat-user-status').textContent=conv.online?'在线':'离线';
+  // Clear unread for this conversation
+  conv.unread=0;renderConversations();
+  renderMessages(convId);
+}
+
+function renderMessages(convId){
+  const msgs=MOCK_MESSAGES[convId]||[];
+  const body=document.getElementById('chat-body');
+  if(msgs.length===0){body.innerHTML='<div class="msg-empty" style="padding:40px 0;"><div class="me-text">暂无消息</div></div>';return;}
+  body.innerHTML=msgs.map(m=>{
+    const cls=m.from==='me'?'outgoing':'incoming';
+    return `<div class="chat-bubble ${cls}">${m.content}<span class="cb-time">${timeAgo(m.time)}</span></div>`;
+  }).join('');
+  body.scrollTop=body.scrollHeight;
+}
+
+function sendMessage(){
+  if(!activeConvId||!document.getElementById('chat-input').value.trim())return;
+  const text=document.getElementById('chat-input').value.trim();
+  document.getElementById('chat-input').value='';
+  if(!MOCK_MESSAGES[activeConvId])MOCK_MESSAGES[activeConvId]=[];
+  MOCK_MESSAGES[activeConvId].push({id:'m'+Date.now(),content:text,time:Date.now(),from:'me'});
+  // Update last message in conversation
+  const conv=MOCK_CONVERSATIONS.find(c=>c.id===activeConvId);
+  if(conv){conv.lastMsg=text;conv.time=Date.now();}
+  renderMessages(activeConvId);
+  // Auto reply
+  setTimeout(()=>{
+    if(activeConvId){
+      const replies=['好的，了解了','嗯嗯，可以的','稍后回复你','收到～','没问题！'];
+      const reply=replies[Math.floor(Math.random()*replies.length)];
+      MOCK_MESSAGES[activeConvId].push({id:'m'+Date.now(),content:reply,time:Date.now(),from:'them'});
+      if(conv){conv.lastMsg=reply;conv.time=Date.now();}
+      renderMessages(activeConvId);
+    }
+  },1500+Math.random()*2000);
+}
+
+function closeChat(){activeConvId=null;document.getElementById('chat-container').classList.remove('active');document.getElementById('msg-conv-list').style.display='';document.getElementById('msg-tab-bar').style.display='';renderConversations();}
+
+function openChatFromDetail(){
+  const good=detailGoodId?getGoodById(detailGoodId):null;
+  if(!good)return;
+  // Find or create conversation
+  let conv=MOCK_CONVERSATIONS.find(c=>c.name===good.seller+'同学');
+  if(!conv){
+    const sx={'李':'👩‍🎓','王':'👨‍🎓','张':'👨‍🎓','陈':'👩‍🎓','赵':'👨‍🎓','周':'👩‍🎓'};
+    conv={id:'conv'+Date.now(),name:good.seller+'同学',avatar:sx[good.seller]||'👤',lastMsg:'你好，我对你的商品感兴趣',time:Date.now(),unread:0,online:true,bg:'#e8f5e9'};
+    MOCK_CONVERSATIONS.unshift(conv);
+    MOCK_MESSAGES[conv.id]=[{id:'m_new',content:'你好，我对你的商品感兴趣',time:Date.now(),from:'them'}];
+  }
+  navigateTo('messages');
+  setTimeout(()=>openChat(conv.id),300);
+}
+
+function updateMsgBadge(){
+  const total=MOCK_CONVERSATIONS.reduce((s,c)=>s+(c.unread||0),0);
+  const badge=document.getElementById('prof-msg-badge');
+  if(total>0){badge.style.display='inline';badge.textContent=total;}
+  else badge.style.display='none';
+}
+
+// ═══════════════════════════════ 发布 ═══════════════════════════════
+function setupPublish(){
+  document.querySelectorAll('#cond-row .cond-btn').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('#cond-row .cond-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on')})});
+  document.getElementById('pub-category').addEventListener('change',updateAiHint);
+  document.getElementById('pub-price').addEventListener('input',updateAiHint);
+}
+function updateAiHint(){const cat=document.getElementById('pub-category').value,p=parseFloat(document.getElementById('pub-price').value)||0;document.getElementById('ai-category').textContent=cat;const r={'教材书籍':'¥15~25','数码电子':'¥200~1500','服装鞋包':'¥50~300','运动户外':'¥80~500','生活用品':'¥20~100','其他':'¥30~200'};document.getElementById('ai-price').textContent=p>0?`建议 ¥${Math.max(1,Math.round(p*.6))}~${Math.round(p*.85)}`:(r[cat]||'¥30~200');}
+
+// ── 图片上传 ──
+function handleImageSelect(e){
+  const files=Array.from(e.target.files);
+  e.target.value='';
+  const remaining=9-pubImages.length;
+  if(files.length>remaining){showToast(`最多还能添加${remaining}张`);return}
+  files.forEach(f=>{
+    if(!f.type.startsWith('image/'))return;
+    if(pubImages.length>=9)return;
+    const reader=new FileReader();
+    reader.onload=ev=>{pubImages.push(ev.target.result);renderUploadGrid()};
+    reader.readAsDataURL(f);
+  });
+}
+function removePubImage(i){
+  pubImages.splice(i,1);renderUploadGrid();
+}
+function renderUploadGrid(){
+  const grid=document.getElementById('upload-grid');
+  let html='';
+  pubImages.forEach((img,i)=>{
+    html+=`<div class="upload-box uploaded"><img src="${img}"><div class="upload-del" onclick="removePubImage(${i})">×</div></div>`;
+  });
+  if(pubImages.length<9){
+    html+=`<div class="upload-box" onclick="document.getElementById('file-input').click()"><div class="ub-icon">+</div><div class="ub-text">${pubImages.length===0?'添加图片':9-pubImages.length+'张剩余'}</div></div>`;
+  }
+  grid.innerHTML=html;
+}
+
+function submitPublish(){
+  const title=document.getElementById('pub-title').value.trim(),category=document.getElementById('pub-category').value,price=parseFloat(document.getElementById('pub-price').value),location=(document.getElementById('pub-location').value||'青岛校区').trim(),desc=document.getElementById('pub-desc').value.trim(),condition=document.querySelector('#cond-row .cond-btn.on')?.dataset?.cond||'9成新';
+  if(!title){showToast('请输入商品标题');return}if(!price||price<=0){showToast('请输入有效的价格');return}
+  const sn=currentUser&&currentUser.id!=='guest'?currentUser.name.replace(/同学/g,''):'李';
+  const images=[...pubImages];
+  myGoods.unshift({id:nextId(),emoji:pubEmoji,images,title,price,original:0,category,seller:sn,condition,dist:location,desc:desc||'暂无描述',sellerRating:4.9,views:0,favoritesCount:0,publishedAt:Date.now(),sold:false});
+  userStats.credit=Math.min(100,userStats.credit+1);userStats.deals+=1;saveAll();
+  pubImages=[];renderUploadGrid();
+  document.getElementById('pub-modal').classList.add('show');
+}
+function closePublishModal(){document.getElementById('pub-modal').classList.remove('show');updateProfileUI();navigateTo('profile');}
+
+// ═══════════════════════════════ 个人中心 ═══════════════════════════════
+function updateProfileUI(){
+  const al=myGoods.filter(g=>!g.sold).length;
+  document.getElementById('prof-credit').textContent=userStats.credit;document.getElementById('prof-deals').textContent=userStats.deals;document.getElementById('prof-rating').textContent=userStats.rating;document.getElementById('prof-disputes').textContent=userStats.disputes;document.getElementById('prof-listing-count').textContent=al+'件在售';document.getElementById('prof-fav-count').textContent=favorites.size+'件';
+  if(currentUser&&currentUser.id!=='guest')document.getElementById('prof-display-name').textContent=currentUser.name;
+  const b=document.getElementById('prof-order-badge');if(orders.length>0){b.style.display='inline';b.textContent=orders.length}else b.style.display='none';
+  updateVerifyUI();updateMsgBadge();
+}
+
+// ═══════════════════════════════ 子页 ═══════════════════════════════
+function showMyListings(){subpageMode='listings';document.getElementById('subpage-title').textContent='我发布的商品';navigateTo('subpage')}
+function showFavorites(){subpageMode='favorites';document.getElementById('subpage-title').textContent='我的收藏';navigateTo('subpage')}
+function renderSubpage(){
+  const c=document.getElementById('subpage-list');
+  if(subpageMode==='listings'){
+    if(myGoods.length===0){c.innerHTML='<div class="subpage-empty"><div class="se-icon">📦</div><div class="se-text">还没有发布过商品</div><div style="color:#bbb;font-size:12px;margin-top:4px;">点击 ＋ 发布你的第一件闲置吧</div></div>';return}
+    c.innerHTML=myGoods.map(g=>`<div class="subpage-item" onclick="goDetail(${g.id})"><div class="subpage-emoji">${g.emoji}</div><div class="subpage-body"><div class="subpage-title">${g.title}</div><div class="subpage-meta">${g.condition} · ${timeAgo(g.publishedAt)}</div></div><div class="subpage-right"><div class="subpage-price">¥${g.price}</div><div class="subpage-status ${g.sold?'off':'on'}">${g.sold?'已售出':'在售'}</div></div></div>`).join('')
+  }else{
+    const fl=getAllGoods().filter(g=>favorites.has(g.id));
+    if(fl.length===0){c.innerHTML='<div class="subpage-empty"><div class="se-icon">❤️</div><div class="se-text">还没有收藏任何商品</div><div style="color:#bbb;font-size:12px;margin-top:4px;">去首页逛逛吧</div></div>';return}
+    c.innerHTML=fl.map(g=>`<div class="subpage-item" onclick="goDetail(${g.id})"><div class="subpage-emoji">${g.emoji}</div><div class="subpage-body"><div class="subpage-title">${g.title}</div><div class="subpage-meta">${g.condition} · ${g.dist||'校内'}</div></div><div class="subpage-right"><div class="subpage-price">¥${g.price}</div><div class="subpage-status on">收藏中</div></div></div>`).join('')
+  }
+}
+
+// ═══════════════════════════════ 订单 ═══════════════════════════════
+function renderOrders(){
+  const c=document.getElementById('order-scroll');
+  if(orders.length===0){c.innerHTML='<div class="order-empty"><div class="oe-icon">📋</div><div class="oe-text">暂无进行中的订单</div><div style="font-size:12px;color:#bbb;margin-top:4px;">去首页逛逛，遇到心仪好物就下手吧</div></div>';return}
+  c.innerHTML=orders.map((o,i)=>{
+    const cs=o.status==='paid'?1:o.status==='shipped'?2:o.status==='delivered'?3:4,steps=[{label:'付款成功',done:true},{label:o.status==='paid'?'等待发货':'已发货',done:o.status!=='paid'},{label:'确认收货',done:o.status==='delivered'||o.status==='rated'},{label:'评价',done:o.status==='rated'}];
+    return `<div class="order-status-card"><div class="os-label">订单 #${i+1}</div><div class="os-title">${o.status==='paid'?'等待卖家发货':o.status==='shipped'?'等待确认收货':o.status==='delivered'?'待评价':'已完成'}</div><div class="os-sub">资金已冻结至平台托管账户<br>收货后自动放款给卖家</div><div class="progress-bar">${steps.map((s,si)=>`<div class="prog-step"><div class="prog-dot ${si<cs?'done':si===cs?'current':'wait'}">${si<1?'✓':si+1}</div><div class="prog-label">${s.label}</div></div>${si<steps.length-1?`<div class="prog-line ${si<cs?'done':'wait'}"></div>`:''}`).join('')}</div></div><div class="order-goods-card"><div class="og-img">${o.emoji}</div><div class="og-info"><div class="og-title">${o.title}</div><div class="og-meta">${o.condition} · ${o.dist||'校内'}</div><div class="og-price">¥${o.price}</div></div></div><div class="escrow-card"><div class="escrow-title">🔒 担保资金流转</div><div class="escrow-flow"><div class="ef-node buyer"><div class="ef-icon">🙋</div><div class="ef-label">买家已付款</div></div><div class="ef-arrow">→</div><div class="ef-node platform"><div class="ef-icon">🏦</div><div class="ef-label">平台托管中</div></div><div class="ef-arrow">→</div><div class="ef-node seller"><div class="ef-icon">💰</div><div class="ef-label">确认后放款</div></div></div><div class="escrow-tip">⏱ 超48小时未确认收货，系统将自动放款给卖家</div></div>${o.status==='paid'?`<button class="confirm-btn" onclick="simulateShip(${i})">📦 模拟卖家发货</button>`:''}${o.status==='shipped'?`<button class="confirm-btn" onclick="confirmReceive(${i})">✅ 确认收货</button>`:''}${o.status==='delivered'?`<button class="confirm-btn" onclick="rateOrder(${i})">⭐ 评价</button>`:''}${o.status==='paid'||o.status==='shipped'?`<button class="refund-btn">申请退款 / 有问题？</button>`:''}`
+  }).join('');
+}
+function simulateShip(i){if(orders[i]){orders[i].status='shipped';saveAll();renderOrders();showToast('📦 卖家已发货')}}
+function confirmReceive(i){if(orders[i]){orders[i].status='delivered';saveAll();renderOrders();showToast('✅ 已确认收货，资金已放款给卖家')}}
+function rateOrder(i){if(orders[i]){orders[i].status='rated';saveAll();renderOrders();showToast('⭐ 评价成功')}}
+
+// ═══════════════════════════════ Toast ═══════════════════════════════
+let toastTimer;
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2000);}
+
+// ═══════════════════════════════ Init ═══════════════════════════════
+function init(){
+  setupSearch();setupCategories();setupPublish();
+  if(currentUser){isLoggedIn=true;const v=loadData('yh_verified',{});verifiedInfo=v[currentUser.id]||null;screenStack=['home'];showScreen('home');renderGoodsGrid();updateProfileUI()}else showScreen('login');
+  document.querySelectorAll('.modal-overlay').forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('show')})});
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
